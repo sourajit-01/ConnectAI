@@ -1,0 +1,121 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), geolocation=(), microphone=(self)"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: blob: data:; media-src 'self' blob:; connect-src 'self' https: wss:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        }
+      ]
+    }
+  ],
+  "fluid": true,
+  "functions": {
+    "api/connectai.js": {
+      "maxDuration": 300
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/assistant",
+      "destination": "/api/connectai?__connectaiRoute=assistant"
+    },
+    {
+      "source": "/api/assistant/:rest+",
+      "destination": "/api/connectai?__connectaiRoute=assistant/:rest+"
+    },
+    {
+      "source": "/api/auth",
+      "destination": "/api/connectai?__connectaiRoute=auth"
+    },
+    {
+      "source": "/api/auth/:rest+",
+      "destination": "/api/connectai?__connectaiRoute=auth/:rest+"
+    },
+    {
+      "source": "/api/avatars",
+      "destination": "/api/connectai?__connectaiRoute=avatars"
+    },
+    {
+      "source": "/api/avatars/:rest+",
+      "destination": "/api/connectai?__connectaiRoute=avatars/:rest+"
+    },
+    {
+      "source": "/api/chats",
+      "destination": "/api/connectai?__connectaiRoute=chats"
+    },
+    {
+      "source": "/api/chats/:rest+",
+      "destination": "/api/connectai?__connectaiRoute=chats/:rest+"
+    },
+    {
+      "source": "/api/config",
+      "destination": "/api/connectai?__connectaiRoute=config"
+    },
+    {
+      "source": "/api/config/:rest+",
+      "destination": "/api/connectai?__connectaiRoute=config/:rest+"
+    },
+    {
+      "source": "/api/health",
+      "destination": "/api/connectai?__connectaiRoute=health"
+    },
+    {
+      "source": "/api/health/:rest+",
+      "destination": "/api/connectai?__connectaiRoute=health/:rest+"
+    },
+    {
+      "source": "/api/invites",
+      "destination": "/api/connectai?__connectaiRoute=invites"
+    },
+    {
+      "source": "/api/invites/:rest+",
+      "destination": "/api/connectai?__connectaiRoute=invites/:rest+"
+    },
+    {
+      "source": "/api/media",
+      "destination": "/api/connectai?__connectaiRoute=media"
+    },
+    {
+      "source": "/api/media/:rest+",
+      "destination": "/api/connectai?__connectaiRoute=media/:rest+"
+    },
+    {
+      "source": "/api/profile",
+      "destination": "/api/connectai?__connectaiRoute=profile"
+    },
+    {
+      "source": "/api/profile/:rest+",
+      "destination": "/api/connectai?__connectaiRoute=profile/:rest+"
+    },
+    {
+      "source": "/api/users",
+      "destination": "/api/connectai?__connectaiRoute=users"
+    },
+    {
+      "source": "/api/users/:rest+",
+      "destination": "/api/connectai?__connectaiRoute=users/:rest+"
+    }
+  ]
+}
